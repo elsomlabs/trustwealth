@@ -678,3 +678,6 @@ main { padding-top: 64px; }
 .meet__box .strong { color: #fff; }
 .meet__box .accent, .stack__l .accent, .frow__t .label { color: var(--gold); }
 .feat .center .pill { color: #fff; }
+
+/* FAQ page */
+.faq--page { padding: 10px 0 120px; }
