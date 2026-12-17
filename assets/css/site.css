@@ -843,3 +843,9 @@ main { padding-top: 64px; }
 }
 .aud__label, .aud__c h6 { text-transform: none; letter-spacing: 0; }
 .aud__c h6 { font-size: 14px; }
+@media (prefers-reduced-motion: reduce) {
+  .stage__cta[data-reveal], .hcard[data-reveal] { transform: translateX(-50%) !important; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 1080px) {
+  .hcard[data-reveal], .stage__cta[data-reveal] { transform: none !important; }
+}
