@@ -925,3 +925,36 @@ main { padding-top: 64px; }
 }
 @media (max-width: 460px) { .pc-facts { grid-template-columns: minmax(0,1fr); } }
 @media (prefers-reduced-motion: reduce) { .pc-bar span, .pc-section input[type=range]::-webkit-slider-thumb { transition: none; } }
+
+/* ===== Home: desktop layout taken from Figma (2560 design, scaled to fit) ===== */
+.d-only { display: none; }
+.cv { position: relative; height: calc(var(--h) * var(--s, 1) * 1px); overflow: clip; }
+.cv__in { position: absolute; left: 50%; top: 0; width: 2560px; height: calc(var(--h) * 1px); transform: translateX(-50%) scale(var(--s, 1)); transform-origin: 50% 0; }
+.cv__in .cv-el { position: absolute; margin: 0; box-sizing: border-box; }
+.cv__in .cv-el .cv-el { position: absolute; }
+.cv-btn { display: block; text-decoration: none; transition: transform .2s var(--ease), filter .2s; }
+.cv-btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+.cv-txt a, a.cv-txt { text-decoration: none; }
+.cv-planner { border: 0; background: #fff; }
+@media (min-width: 1200px) {
+  .d-only { display: block; }
+  .m-only, .m-only-tools { display: none !important; }
+  .prompts { transform: translateY(-49px); }
+  .prompts .prompts__grid { transform: translateX(3px); }
+  .prompts .prompt { min-height: 365px; }
+  .proc { min-height: 735.7px; box-sizing: border-box; }
+  /* calculator inside the Figma slot */
+  .cv .pc-section { width: 100%; padding: 40px; gap: 18px; background: var(--blue-2); border-radius: 34px; opacity: 1; transform: none; filter: none; }
+  .cv .pc-section .pill { display: none; }
+  .cv .pc-head { gap: 12px; }
+  .cv .pc-title { margin: 0; line-height: 39.6px; }
+  .cv .pc-intro { margin: 0; }
+  .cv .pc-panel { grid-template-columns: 304px minmax(0, 1fr); background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.1); }
+  .cv .pc-controls { border-bottom: 0; border-right: 1px solid rgba(255,255,255,.1); }
+  .cv .pc-result { background: #183F5A; }
+  .cv .pc-field-top { gap: 4px; }
+  .cv .pc-field label { white-space: nowrap; }
+  .cv .pc-details summary { line-height: 21px; }
+  .cv .pc-facts { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.1); }
+}
+.pc-title { text-transform: uppercase; }

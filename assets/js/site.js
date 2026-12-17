@@ -229,3 +229,15 @@
   inputs.forEach(function (el) { el.addEventListener("input", render); });
   render();
 })();
+
+/* ===== Home: scale the Figma desktop sections and move the calculator into its slot ===== */
+(function () {
+  var slot = document.querySelector('.cv-calc-slot'), calc = document.getElementById('calculator');
+  if (!document.querySelector('.cv')) return;
+  var home = calc && calc.parentNode, mq = window.matchMedia('(min-width: 1200px)');
+  function fit() { document.documentElement.style.setProperty('--s', Math.min(1, (window.innerWidth - 40) / 1720)); }
+  function place() { if (!slot || !calc) return; if (mq.matches) { if (calc.parentNode !== slot) slot.appendChild(calc); } else if (calc.parentNode !== home) home.appendChild(calc); }
+  fit(); place();
+  window.addEventListener('resize', fit);
+  if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
+})();
