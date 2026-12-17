@@ -935,7 +935,10 @@ main { padding-top: 64px; }
 .cv-btn { display: block; text-decoration: none; transition: transform .2s var(--ease), filter .2s; }
 .cv-btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
 .cv-txt a, a.cv-txt { text-decoration: none; }
-.cv-planner { border: 0; background: #fff; }
+.cv-planner { display: block; overflow: hidden; background: #fff; transition: transform .25s var(--ease), box-shadow .25s var(--ease); }
+.cv-planner img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cv-planner:hover { transform: translateY(-4px); box-shadow: 0 24px 48px -16px rgba(0,0,0,.45); }
+.cv-planner:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
 @media (min-width: 1200px) {
   .d-only { display: block; }
   .m-only, .m-only-tools { display: none !important; }
