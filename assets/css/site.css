@@ -858,7 +858,7 @@ main { padding-top: 64px; }
 .pc-section { --pc-card: rgba(255,255,255,.06); --pc-line: rgba(255,255,255,.12); --pc-muted: rgba(255,255,255,.7); --pc-faint: rgba(255,255,255,.5); --pc-sp: #9CC5B4;
   background: var(--blue-2); color: #fff; border-radius: 34px; padding: 40px; display: flex; flex-direction: column; gap: 18px; font-family: var(--body); line-height: 1.5; font-weight: 400; min-width: 0; container-type: inline-size; }
 .pc-section *, .pc-section *::before, .pc-section *::after { box-sizing: border-box; }
-.pc-section .pill { background: rgba(201,169,110,.18); color: var(--gold); align-self: flex-start; }
+.pc-section .pill { background: rgba(201,169,110,.18); color: var(--gold); align-self: flex-start; font-weight: 500; }
 .pc-head { display: flex; flex-direction: column; gap: 6px; }
 .pc-title { margin: 12px 0 0; font-family: var(--display); font-weight: 800; font-size: 36px; letter-spacing: -0.05em; line-height: 1.1; }
 .pc-title em { font-style: normal; color: var(--gold); }
