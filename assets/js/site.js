@@ -152,3 +152,80 @@
   /* current year */
   document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 })();
+
+/* ===== Pension calculator ===== */
+(function () {
+  var A = { growth: 0.05, charge: 0.0075, inflation: 0.025, spWeekly: 241.30 };
+  // Real net growth per year in today's money (MoneyHelper method)
+  var REAL = (1 + A.growth - A.charge) / (1 + A.inflation) - 1;
+  // Illustrative level single-life annuity rate by age at purchase
+  function annuityRate(age) { return 0.065 + (age - 60) * 0.0015; }
+  // Simplified from the current-law timetable using age today
+  function statePensionAge(age) { return age >= 66 ? 66 : age >= 50 ? 67 : 68; }
+
+  function estimate(v) {
+    var years = Math.max(0, v.retireAge - v.age);
+    var f = Math.pow(1 + REAL, years);
+    var potAtRet = v.pot * f + (v.monthly * 12) * (REAL === 0 ? years : (f - 1) / REAL);
+    var lump = potAtRet * v.lumpPct / 100;
+    var rate = annuityRate(v.retireAge);
+    var potWeekly = (potAtRet - lump) * rate / 52;
+    var spa = statePensionAge(v.age);
+    return { years: years, potAtRet: potAtRet, lump: lump, rate: rate, potWeekly: potWeekly, spa: spa, spWeekly: A.spWeekly, total: potWeekly + A.spWeekly };
+  }
+
+  function $(id) { return document.getElementById(id); }
+  function gbp(n, dp) {
+    dp = dp || 0;
+    return "\u00A3" + n.toLocaleString("en-GB", { minimumFractionDigits: dp, maximumFractionDigits: dp });
+  }
+  var inputs = ["pc-pot", "pc-contrib", "pc-age", "pc-ret", "pc-lump"].map($);
+  if (inputs.some(function (el) { return !el; })) return;
+
+  function paint(el) {
+    el.style.setProperty("--p", ((el.value - el.min) / (el.max - el.min) * 100) + "%");
+  }
+
+  function render() {
+    inputs.forEach(paint);
+    var v = { pot: +$("pc-pot").value, monthly: +$("pc-contrib").value, age: +$("pc-age").value, retireAge: +$("pc-ret").value, lumpPct: +$("pc-lump").value };
+    if (v.retireAge < v.age) v.retireAge = v.age;
+    var r = estimate(v);
+
+    $("pc-potOut").textContent = gbp(v.pot);
+    $("pc-contribOut").textContent = gbp(v.monthly) + " a month";
+    $("pc-ageOut").textContent = v.age;
+    $("pc-retOut").textContent = v.retireAge;
+    $("pc-lumpOut").textContent = v.lumpPct ? v.lumpPct + "%" : "None";
+
+    $("pc-total").textContent = gbp(r.total, 2);
+    var startAge = Math.max(v.retireAge, v.age);
+    $("pc-subLine").textContent = gbp(r.total * 52) + " a year \u00B7 " + gbp(r.potWeekly, 2) + " from your pots + " + gbp(r.spWeekly, 2) + " State Pension";
+
+    var early = startAge < r.spa;
+    var max = Math.max(r.total, 1);
+    $("pc-p1Age").textContent = startAge;
+    $("pc-p1End").textContent = early ? (r.spa - 1) : startAge;
+    $("pc-p1Amt").textContent = gbp(r.potWeekly, 2);
+    $("pc-b1Pot").style.width = (r.potWeekly / max * 100) + "%";
+    $("pc-phase1").hidden = !early;
+
+    $("pc-p2Age").textContent = Math.max(r.spa, startAge) + "+";
+    $("pc-p2Amt").textContent = gbp(r.total, 2);
+    $("pc-b2Pot").style.width = (r.potWeekly / max * 100) + "%";
+    $("pc-b2Sp").style.width = (r.spWeekly / max * 100) + "%";
+
+    $("pc-fPot").textContent = gbp(r.potAtRet);
+    $("pc-fLump").textContent = gbp(r.lump);
+    $("pc-fSpa").textContent = r.spa;
+    $("pc-aRate").textContent = (r.rate * 100).toFixed(2) + "%";
+    $("pc-aAge").textContent = v.retireAge;
+
+    $("pc-gapNote").textContent = early
+      ? "Between " + startAge + " and " + r.spa + " you\u2019d rely on your pots alone: " + gbp(r.potWeekly, 2) + " a week. Your State Pension starts at " + r.spa + "."
+      : "Your State Pension is already being paid from " + r.spa + ", so it adds to your pot income straight away.";
+  }
+
+  inputs.forEach(function (el) { el.addEventListener("input", render); });
+  render();
+})();

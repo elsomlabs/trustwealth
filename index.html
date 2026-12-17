@@ -70,7 +70,7 @@
 
 <section class="prompts"><div class="wrap"><div class="prompts__grid"><a class="prompt" href="./services/pensions/index.html" data-reveal style="--d:0.00s"><span class="prompt__img"><img src="./assets/img/svc-pensions.webp" alt="" loading="lazy"></span><h3>&quot;I Need Help With My Pensions&quot;</h3><p>Understand what you have and build a clear plan for your future.</p></a><a class="prompt" href="./services/investments/index.html" data-reveal style="--d:0.06s"><span class="prompt__img"><img src="./assets/img/svc-investments.webp" alt="" loading="lazy"></span><h3>&quot;What Should I Be Doing With My Investments?&quot;</h3><p>Get clear, sensible advice to help you grow and manage your money.</p></a><a class="prompt" href="./services/protection/index.html" data-reveal style="--d:0.12s"><span class="prompt__img"><img src="./assets/img/svc-protection.webp" alt="" loading="lazy"></span><h3>&quot;Do I Have The Right Protection In Place?&quot;</h3><p>Make sure you and your family are properly covered if something happens.</p></a><a class="prompt" href="./services/business-protection/index.html" data-reveal style="--d:0.18s"><span class="prompt__img"><img src="./assets/img/svc-business.webp" alt="" loading="lazy"></span><h3>&quot;How Do I Protect My Business?&quot;</h3><p>Put the right plans in place to keep your business secure and stable.</p></a><a class="prompt" href="./services/equity-release/index.html" data-reveal style="--d:0.24s"><span class="prompt__img"><img src="./assets/img/svc-equity.webp" alt="" loading="lazy"></span><h3>&quot;Can I Access Money From My Home?&quot;</h3><p>If you&#x27;re over 55, explore your equity release options with clear advice.</p></a></div></div></section>
 
-<div class="wrap"><section class="report report--solo" data-reveal>
+<div class="wrap tools"><section class="report" data-reveal>
   <div>
     <span class="pill">Free Financial Tool</span>
     <h3>Free Retirement &amp; Lifestyle Report</h3>
@@ -78,7 +78,91 @@
     <p>Simply enter details about your income, pensions, savings and lifestyle goals to see how different choices may impact your retirement plans over time. The planner helps you visualise your future finances clearly, so you can better understand whether you’re on track for the retirement you want.</p>
     <a class="btn btn--gold" href="https://leestunell.retirementandlifestyleplanner.co.uk/" target="_blank" rel="noopener"><span class="roll"><span>Get Your Free Retirement Report</span><span aria-hidden="true">Get Your Free Retirement Report</span></span></a>
   </div>
-</section></div>
+</section>
+<section class="pc-section" id="calculator" data-reveal style="--d:.1s">
+<div class="pc-head">
+<span class="pill">Pension calculator</span>
+<h2 class="pc-title">What could your pension pay you <em>each week?</em></h2>
+<p class="pc-intro">Move the sliders to see an estimate in today's money, including the full new State Pension once you reach State Pension age.</p>
+</div>
+
+<div class="pc-panel" role="group" aria-label="Pension income estimator">
+<form class="pc-controls" onsubmit="return false">
+<div class="pc-field">
+<div class="pc-field-top"><label for="pc-pot">Pension pots today</label><output id="pc-potOut" for="pc-pot"></output></div>
+<input type="range" id="pc-pot" min="0" max="1000000" step="1000" value="10000">
+<div class="pc-scale"><span>£0</span><span>£1m</span></div>
+</div>
+<div class="pc-field">
+<div class="pc-field-top"><label for="pc-contrib">You + employer pay in</label><output id="pc-contribOut" for="pc-contrib"></output></div>
+<input type="range" id="pc-contrib" min="0" max="2000" step="25" value="0">
+<div class="pc-scale"><span>£0</span><span>£2,000 a month</span></div>
+</div>
+<div class="pc-field">
+<div class="pc-field-top"><label for="pc-age">Your age now</label><output id="pc-ageOut" for="pc-age"></output></div>
+<input type="range" id="pc-age" min="18" max="74" step="1" value="40">
+<div class="pc-scale"><span>18</span><span>74</span></div>
+</div>
+<div class="pc-field">
+<div class="pc-field-top"><label for="pc-ret">Retire at</label><output id="pc-retOut" for="pc-ret"></output></div>
+<input type="range" id="pc-ret" min="55" max="75" step="1" value="60">
+<div class="pc-scale"><span>55</span><span>75</span></div>
+</div>
+<div class="pc-field">
+<div class="pc-field-top"><label for="pc-lump">Tax-free lump sum</label><output id="pc-lumpOut" for="pc-lump"></output></div>
+<input type="range" id="pc-lump" min="0" max="25" step="1" value="25">
+<div class="pc-scale"><span>None</span><span>25% (maximum)</span></div>
+</div>
+</form>
+
+<div class="pc-result" aria-live="polite">
+<div>
+<div class="pc-big-label">Weekly income from State Pension age</div>
+<div class="pc-big"><span id="pc-total">£0</span><small>per week</small></div>
+<p class="pc-sub" id="pc-subLine"></p>
+</div>
+
+<div class="pc-phases">
+<div class="pc-phase" id="pc-phase1">
+<div class="pc-when"><b id="pc-p1Age">60</b>to <span id="pc-p1End">68</span></div>
+<div class="pc-bar" aria-hidden="true"><span class="pc-pot" id="pc-b1Pot"></span></div>
+<div class="pc-amt" id="pc-p1Amt"></div>
+</div>
+<div class="pc-phase">
+<div class="pc-when"><b id="pc-p2Age">68+</b>for life</div>
+<div class="pc-bar" aria-hidden="true"><span class="pc-pot" id="pc-b2Pot"></span><span class="pc-sp" id="pc-b2Sp"></span></div>
+<div class="pc-amt" id="pc-p2Amt"></div>
+</div>
+<div class="pc-legend"><span><i class="pc-dot-pot"></i>From your pension pots</span><span><i class="pc-dot-sp"></i>New State Pension</span></div>
+</div>
+
+<dl class="pc-facts">
+<div><dt>Pot at retirement</dt><dd id="pc-fPot"></dd></div>
+<div><dt>Tax-free cash</dt><dd id="pc-fLump"></dd></div>
+<div><dt>State Pension age</dt><dd id="pc-fSpa"></dd></div>
+</dl>
+
+<p class="pc-gap-note" id="pc-gapNote"></p>
+
+<details class="pc-details">
+<summary>See all the assumptions we've used</summary>
+<ul class="pc-assump">
+<li>Investment growth of <b>5%</b> a year, less charges of <b>0.75%</b> a year.</li>
+<li>Inflation of <b>2.5%</b> a year. Every figure is shown in today's money.</li>
+<li>Monthly contributions rise <b>2.5%</b> a year with pay, so they stay level in today's money.</li>
+<li>Full new State Pension of <b>£241.30</b> a week (2026/27), rising with inflation. Your amount depends on your National Insurance record.</li>
+<li>State Pension age follows current law: 66, rising to 67 for people born after 5 March 1961 and to 68 for people born after 5 April 1977.</li>
+<li>The pot left after any tax-free cash buys a single-life annuity that does not increase. Rate used: <b id="pc-aRate"></b> at age <b id="pc-aAge"></b>. This is an illustration, not a quote.</li>
+<li>Income is shown before income tax.</li>
+</ul>
+</details>
+</div>
+</div>
+<div class="pc-cta"><a class="btn btn--gold" href="https://leestunell.retirementandlifestyleplanner.co.uk/" target="_blank" rel="noopener"><span class="roll"><span>Get Your Free Retirement Report</span><span aria-hidden="true">Get Your Free Retirement Report</span></span></a></div>
+
+<p class="pc-foot">This estimate is for illustration only and is not financial advice. Real growth, charges and annuity rates will differ. Speak to an adviser before making decisions about your pension.</p>
+</section>
+</div>
 
 <section class="testi">
   <div class="wrap">
