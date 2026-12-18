@@ -942,10 +942,7 @@ main { padding-top: 64px; }
 @media (min-width: 1200px) {
   .d-only { display: block; }
   .m-only, .m-only-tools { display: none !important; }
-  .prompts { transform: translateY(-49px); }
-  .prompts .prompts__grid { transform: translateX(3px); }
-  .prompts .prompt { min-height: 365px; }
-  .proc { min-height: 735.7px; box-sizing: border-box; }
+  .cv--page { margin-top: -64px; }
   /* calculator inside the Figma slot */
   .cv .pc-section { width: 100%; padding: 40px; gap: 18px; background: var(--blue-2); border-radius: 34px; opacity: 1; transform: none; filter: none; }
   .cv .pc-section .pill { display: none; }
