@@ -241,3 +241,51 @@
   window.addEventListener('resize', fit);
   if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
 })();
+
+/* ===== Home: stacking service cards (left column pins, cards stack and compact on scroll) ===== */
+(function () {
+  var page = document.querySelector('.cv--page');
+  if (!page) return;
+  var cards = [].slice.call(page.querySelectorAll('.cv-scard'));
+  var sticks = [].slice.call(page.querySelectorAll('.cv-stick'));
+  if (!cards.length) return;
+  var mq = window.matchMedia('(min-width: 1200px)');
+  var NAV = 64, GAP = 40, STEP = 44;           // pin line below the nav; each stacked card leaves its tab showing
+  var inner = page.querySelector('.cv__in');
+  function dy(el) { var y = 0; while (el && el !== inner) { y += el.offsetTop; el = el.offsetParent; } return y; }   // design y inside the canvas
+  var tops = cards.map(dy);
+  var hs = cards.map(function (c) { return c.offsetHeight; });
+  var last = cards.length - 1;
+  var stickTop = Math.min.apply(null, sticks.map(dy));
+  var stickBottom = Math.max.apply(null, sticks.map(function (e) { return dy(e) + e.offsetHeight; }));
+  var stackEnd = tops[last] + hs[last];
+  function frame() {
+    if (!mq.matches) { cards.concat(sticks).forEach(function (e) { e.style.transform = ''; }); return; }
+    var s = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--s')) || 1;
+    var top = page.getBoundingClientRect().top;          // viewport y of design y = 0
+    var moves = cards.map(function (c, i) {
+      var natural = top + tops[i] * s, pin = NAV + GAP + i * STEP * s;
+      var cap = (tops[last] - tops[i]) - (last - i) * STEP;
+      return Math.max(0, Math.min(cap, (pin - natural) / s));
+    });
+    cards.forEach(function (c, i) {
+      var depth = 0;
+      for (var j = i + 1; j < cards.length; j++) {
+        var gapToCard = (tops[j] + moves[j]) - (tops[i] + moves[i]);
+        depth += Math.max(0, Math.min(1, 1 - (gapToCard - STEP * (j - i)) / hs[i]));
+      }
+      var sc = 1 - 0.04 * depth;
+      c.style.transformOrigin = '50% 0';
+      c.style.transform = 'translateY(' + moves[i] + 'px) scale(' + sc + ')';
+      c.style.zIndex = 10 + i;
+    });
+    var pinL = NAV + GAP, naturalL = top + stickTop * s;
+    var moveL = Math.max(0, Math.min(stackEnd - stickBottom, (pinL - naturalL) / s));
+    sticks.forEach(function (e) { e.style.transform = 'translateY(' + moveL + 'px)'; });
+  }
+  var ticking = false;
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; frame(); }); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  frame();
+})();
