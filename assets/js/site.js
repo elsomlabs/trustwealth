@@ -277,7 +277,6 @@
       var sc = 1 - 0.04 * depth;
       c.style.transformOrigin = '50% 0';
       c.style.transform = 'translateY(' + moves[i] + 'px) scale(' + sc + ')';
-      c.style.zIndex = 10 + i;
     });
     var pinL = NAV + GAP, naturalL = top + stickTop * s;
     var moveL = Math.max(0, Math.min(stackEnd - stickBottom, (pinL - naturalL) / s));
