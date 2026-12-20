@@ -235,7 +235,12 @@
   var slot = document.querySelector('.cv-calc-slot'), calc = document.getElementById('calculator');
   if (!document.querySelector('.cv')) return;
   var home = calc && calc.parentNode, mq = window.matchMedia('(min-width: 1200px)');
-  function fit() { document.documentElement.style.setProperty('--s', Math.min(1, (window.innerWidth - 40) / 1720)); }
+  function fit() {
+    var s = Math.min(1, (window.innerWidth - 40) / 1720), root = document.documentElement.style;
+    root.setProperty('--s', s);
+    // extra width (in design pixels) on each side of the 2560 design once it is scaled into this window
+    root.setProperty('--bleed', Math.max(0, Math.ceil((document.documentElement.clientWidth / s - 2560) / 2) + 2));
+  }
   function place() { if (!slot || !calc) return; if (mq.matches) { if (calc.parentNode !== slot) slot.appendChild(calc); } else if (calc.parentNode !== home) home.appendChild(calc); }
   fit(); place();
   window.addEventListener('resize', fit);
