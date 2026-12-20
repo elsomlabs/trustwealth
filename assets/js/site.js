@@ -242,3 +242,34 @@
   if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
 })();
 
+
+/* ===== Home: How I Can Help tabs (click to switch; rotate on their own with a progress line) ===== */
+(function () {
+  var tabs = [].slice.call(document.querySelectorAll('.cv--page .cv-tab'));
+  var panels = [].slice.call(document.querySelectorAll('.cv--page .cv-tabpanel'));
+  if (!tabs.length || tabs.length !== panels.length) return;
+  var DUR = 7000, cur = 0, t0 = performance.now();
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bars = tabs.map(function (t) { return t.querySelector('.cv-prog'); });
+  var labels = tabs.map(function (t) { return t.querySelector('.cv-txt'); });
+  var full = tabs[0].offsetWidth;
+  function show(i) {
+    cur = i; t0 = performance.now();
+    panels.forEach(function (p, j) { p.style.display = j === i ? '' : 'none'; });
+    labels.forEach(function (l, j) { if (l) l.style.color = j === i ? 'rgba(10,23,33,1)' : 'rgba(10,23,33,.5)'; });
+    bars.forEach(function (b, j) { if (b) b.style.width = (j === i && still ? full : 0) + 'px'; });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { show(i); });
+    t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(i); } });
+  });
+  function tick(now) {
+    if (!still) {
+      var p = Math.min(1, (now - t0) / DUR);
+      if (bars[cur]) bars[cur].style.width = (p * full) + 'px';
+      if (p >= 1) show((cur + 1) % tabs.length);
+    }
+    requestAnimationFrame(tick);
+  }
+  show(0); requestAnimationFrame(tick);
+})();

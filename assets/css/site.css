@@ -984,3 +984,20 @@ main { padding-top: 64px; }
   .hstack__cards { gap: 32px; min-width: 0; }
   .hstack__in > * { min-width: 0; }
 }
+
+/* ===== Home: partner logo carousel (inside the app's plan overview) and How I Can Help tabs ===== */
+.cv-marquee__track { animation: cvMarquee 32s linear infinite; will-change: transform; }
+@keyframes cvMarquee { from { transform: translateX(0); } to { transform: translateX(calc(-1 * var(--cyc))); } }
+.cv-tab { cursor: pointer; }
+.cv-tab:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { .cv-marquee__track { animation: none; } }
+
+/* Stacking cards: desktop layout and styling as set in Figma (heading in Big Shoulders, gold tabs and button) */
+@media (min-width: 1081px) {
+  .hstack__in { width: auto; max-width: 1172px; margin-left: max(32px, calc(50% - 636px)); margin-right: 32px; padding: 80px 0 40px 0; gap: 39px; }
+  .hstack__l { flex: 1 1 526px; width: auto; max-width: 526px; min-width: 0; padding: 54px 0 0; gap: 16px; }
+  .hstack__cards { flex: 0 0 607px; }
+}
+.hstack__h { max-width: 526px; font-family: var(--display); font-weight: 800; font-size: 36px; line-height: 39.6px; letter-spacing: 0.2px; color: #000; }
+.hstack__sub { color: rgba(0,0,0,.6); }
+@media (max-width: 640px) { .hstack__h { font-size: 30px; line-height: 1.1; } }
