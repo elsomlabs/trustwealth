@@ -1182,3 +1182,8 @@ main { padding-top: 64px; }
 .tt { padding-top: 174px; }
 .tt__h { margin-top: 0; }
 @media (max-width: 820px) { .tt { padding-top: 84px; } }
+/* Home on desktop: the coded sections scale with the Figma canvas (same --s), so every section keeps the
+   proportions of the 2560 design on any screen size. --s is 1 at 2560 and on pages without the canvas. */
+@media (min-width: 1200px) {
+  .hstack, .tt, body:has(.cv--page) footer.foot { zoom: var(--s, 1); }
+}

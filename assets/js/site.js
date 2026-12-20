@@ -237,8 +237,11 @@
   var home = calc && calc.parentNode, mq = window.matchMedia('(min-width: 1200px)');
   function fit() {
     var w = document.documentElement.clientWidth, root = document.documentElement.style;
-    // up to 2560: fit the 1720 content area; wider: scale the whole 2560 frame to the window, edge to edge, like Figma
-    var s = w > 2560 ? w / 2560 : Math.min(1, (w - 40) / 1720);
+    // The widest content in the 2560 Figma design (the hero heading to the hero intro text) reaches 946px either side of the
+    // centre line, so the content needs 1892 design px. Below 2560 the design is scaled so all of it fits with a side margin
+    // (5% of the window, at least 60px); above 2560 the whole frame scales to the window edge to edge, like Figma.
+    var CONTENT = 1892, margin = Math.max(60, w * 0.05);
+    var s = w > 2560 ? w / 2560 : Math.min(1, (w - 2 * margin) / CONTENT);
     root.setProperty('--s', s);
     // extra width (in design pixels) on each side of the 2560 design once it is scaled into this window
     root.setProperty('--bleed', Math.max(0, Math.ceil((w / s - 2560) / 2)));
