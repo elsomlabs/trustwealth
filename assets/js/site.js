@@ -317,3 +317,14 @@
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   window.addEventListener('resize', update); update();
 })();
+
+/* ===== Home: journey steps fade up one by one as they reach the screen ===== */
+(function () {
+  var steps = [].slice.call(document.querySelectorAll('.cv-step'));
+  if (!steps.length) return;
+  if (!('IntersectionObserver' in window)) { steps.forEach(function (s) { s.classList.add('is-in'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -15% 0px', threshold: 0.2 });
+  steps.forEach(function (s) { io.observe(s); });
+})();

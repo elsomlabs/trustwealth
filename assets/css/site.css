@@ -1045,3 +1045,24 @@ main { padding-top: 64px; }
 .scard--q:hover .scard__link { color: var(--gold); }
 .scard--q .scard__link:focus-visible { outline: none; }
 .scard--q:focus-within .scard__body { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* "What working with Trust Wealth looks like": each step fades up as it scrolls into view (after humbleops.com) */
+.cv__in .cv-step { opacity: 0; transform: translateY(32px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+.cv__in .cv-step.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .cv__in .cv-step { opacity: 1; transform: none; transition: none; } }
+/* soften the image edges so tokens the frame cuts through fade into the page instead of stopping on a hard line */
+.cv__in .cv-step img { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 9%, #000 91%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%), linear-gradient(to bottom, transparent 0, #000 9%, #000 91%, transparent 100%); mask-composite: intersect; }
+
+/* journey: the dashed connector lines in each image pulse gold, travelling along the line */
+.cv__in .jr-flow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.cv__in .jr-flow line { stroke: #C9A96E; stroke-width: 3.2; stroke-linecap: round; opacity: 0; filter: drop-shadow(0 0 3px rgba(201,169,110,.85)); animation: jrPulse 2.6s ease-in-out infinite; animation-delay: var(--d); animation-play-state: paused; }
+.cv__in .cv-step.is-in .jr-flow line { animation-play-state: running; }
+@keyframes jrPulse { 0% { opacity: 0; } 18% { opacity: 1; } 50% { opacity: 0; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .cv__in .jr-flow line { animation: none; opacity: .7; } }
+
+/* "Where would you like to start?" on navy (from Figma) */
+.hstack { background: #0A3350; }
+.hstack .hstack__h { color: #fff; }
+.hstack .hstack__q { color: var(--gold); }
+.hstack .btn--gold, .hstack .btn--gold .roll span { color: #0A3350; }
+.hstack__media { box-shadow: 0 18px 40px rgba(0,0,0,.35); background: #183F5A; }
