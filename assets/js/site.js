@@ -236,10 +236,12 @@
   if (!document.querySelector('.cv')) return;
   var home = calc && calc.parentNode, mq = window.matchMedia('(min-width: 1200px)');
   function fit() {
-    var s = Math.min(1, (window.innerWidth - 40) / 1720), root = document.documentElement.style;
+    var w = document.documentElement.clientWidth, root = document.documentElement.style;
+    // up to 2560: fit the 1720 content area; wider: scale the whole 2560 frame to the window, edge to edge, like Figma
+    var s = w > 2560 ? w / 2560 : Math.min(1, (w - 40) / 1720);
     root.setProperty('--s', s);
     // extra width (in design pixels) on each side of the 2560 design once it is scaled into this window
-    root.setProperty('--bleed', Math.max(0, Math.ceil((document.documentElement.clientWidth / s - 2560) / 2) + 2));
+    root.setProperty('--bleed', Math.max(0, Math.ceil((w / s - 2560) / 2)));
   }
   function place() { if (!slot || !calc) return; if (mq.matches) { if (calc.parentNode !== slot) slot.appendChild(calc); } else if (calc.parentNode !== home) home.appendChild(calc); }
   fit(); place();

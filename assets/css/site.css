@@ -1005,6 +1005,6 @@ main { padding-top: 64px; }
 /* Home desktop: when the window is wider than the scaled 2560 design, carry each full-width section out to the window edges */
 .cv__in .cv-bleed { box-shadow: calc(-1px * var(--bleed, 0)) 0 0 0 var(--bg), calc(1px * var(--bleed, 0)) 0 0 0 var(--bg); }
 .cv__in .cv-bleedimg { left: calc(var(--x) - var(--bleed, 0) * 1px) !important; width: calc(var(--w) + var(--bleed, 0) * 2px) !important; }
-.cv__in .cv-edge { width: calc(var(--bleed, 0) * 1px + 2px); }
+.cv__in .cv-edge { display: none; }
 .cv__in .cv-edge--l { left: calc(var(--bleed, 0) * -1px - 1px); }
 .cv__in .cv-edge--r { left: 2559px; }
