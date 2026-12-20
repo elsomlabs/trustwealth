@@ -328,3 +328,40 @@
   }, { rootMargin: '0px 0px -15% 0px', threshold: 0.2 });
   steps.forEach(function (s) { io.observe(s); });
 })();
+
+/* Testimonials: video stage (coming-soon state, slider, pop-up player) */
+document.querySelectorAll('[data-tt]').forEach((root) => {
+  const rail = root.querySelector('.tt-rail');
+  const vids = [...rail.querySelectorAll('.tt-vid')];
+  const count = root.querySelector('.tt-nav output');
+  root.classList.toggle('has-video', vids.length > 0);
+  root.classList.toggle('has-many', vids.length > 1);
+
+  const index = () => Math.round(rail.scrollLeft / Math.max(rail.clientWidth, 1));
+  const update = () => { if (count) count.textContent = `${index() + 1} / ${vids.length}`; };
+  root.querySelectorAll('.tt-nav button').forEach((btn) => btn.addEventListener('click', () => {
+    const step = btn.dataset.dir === 'next' ? 1 : -1;
+    const n = (index() + step + vids.length) % vids.length;
+    rail.scrollTo({ left: n * rail.clientWidth, behavior: 'smooth' });
+  }));
+  rail.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+  update();
+
+  const dialog = root.querySelector('.tt-modal');
+  const player = dialog.querySelector('video');
+  rail.addEventListener('click', (e) => {
+    const card = e.target.closest('.tt-vid');
+    if (!card) return;
+    player.querySelectorAll('track').forEach((t) => t.remove());
+    player.src = card.dataset.video;
+    if (card.dataset.captions) {
+      const track = Object.assign(document.createElement('track'), { kind: 'captions', srclang: 'en', label: 'English', src: card.dataset.captions, default: true });
+      player.append(track);
+    }
+    dialog.showModal();
+    player.play().catch(() => {});
+  });
+  dialog.querySelector('.tt-modal__x').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', () => { player.pause(); player.removeAttribute('src'); player.load(); });
+});
