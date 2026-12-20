@@ -1036,3 +1036,12 @@ main { padding-top: 64px; }
 .pc-panel .pc-when b, .pc-panel .pc-assump b { color: #0A3350; }
 .pc-panel .pc-facts, .cv .pc-panel .pc-facts { background: rgba(10,51,80,.14); border-color: rgba(10,51,80,.14); }
 .pc-panel .pc-facts div { background: #fff; }
+
+/* "Where would you like to start?": the whole card is the link to its service page */
+.scard--q .scard__link::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: 22px; }
+.scard--q { cursor: pointer; }
+.scard--q .scard__body { transition: box-shadow .25s ease, transform .25s ease; }
+.scard--q:hover .scard__body { box-shadow: 0 22px 44px rgba(10,23,33,.14); }
+.scard--q:hover .scard__link { color: var(--gold); }
+.scard--q .scard__link:focus-visible { outline: none; }
+.scard--q:focus-within .scard__body { outline: 2px solid var(--gold); outline-offset: 3px; }
