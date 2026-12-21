@@ -1056,7 +1056,7 @@ main { padding-top: 64px; }
 @media (prefers-reduced-motion: reduce) { .cv__in .jr-flow line { animation: none; opacity: .7; } }
 
 /* "Where would you like to start?" on navy (from Figma) */
-.hstack { background: #0A3350; }
+.hstack { background: #183F5A; }
 .hstack .hstack__h { color: #fff; }
 .hstack .hstack__q { color: var(--gold); }
 .hstack .btn--gold, .hstack .btn--gold .roll span { color: #0A3350; }
