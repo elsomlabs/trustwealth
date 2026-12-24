@@ -393,6 +393,15 @@ document.querySelectorAll('[data-tt]').forEach((root) => {
     var pinH = (window.innerHeight - hdr) / z;
     sec.style.setProperty('--pin-top', (hdr / z) + 'px');
     sec.style.setProperty('--pin-h', pinH + 'px');
+    /* size the photo to the space left under the heading, so it never runs past the bottom of the pinned area */
+    var media = sec.querySelector('.hstack__media');
+    if (media) {
+      media.style.height = ''; media.style.minHeight = '';
+      var mTop = (media.getBoundingClientRect().top - inner.getBoundingClientRect().top) / z;
+      var room = Math.min(693, pinH - mTop - 48);
+      media.style.minHeight = '0px';
+      media.style.height = Math.max(160, room) + 'px';
+    }
     var y = START; flow = cards.map(function (c) { var t = y; y += c.offsetHeight + GAP; return t; });
     var last = cards.length - 1;
     total = Math.max(0, flow[last] - last * STAGGER) + DWELL;     /* scroll distance (section px) until release */
