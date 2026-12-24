@@ -198,20 +198,20 @@
     $("pc-retOut").textContent = v.retireAge;
     $("pc-lumpOut").textContent = v.lumpPct ? v.lumpPct + "%" : "None";
 
-    $("pc-total").textContent = gbp(r.total, 2);
+    $("pc-total").textContent = gbp(r.total * 52);
     var startAge = Math.max(v.retireAge, v.age);
-    $("pc-subLine").textContent = gbp(r.total * 52) + " a year \u00B7 " + gbp(r.potWeekly, 2) + " from your pots + " + gbp(r.spWeekly, 2) + " State Pension";
+    $("pc-subLine").textContent = gbp(r.total, 2) + " a week \u00B7 " + gbp(r.potWeekly * 52) + " a year from your pots + " + gbp(r.spWeekly * 52) + " State Pension";
 
     var early = startAge < r.spa;
     var max = Math.max(r.total, 1);
     $("pc-p1Age").textContent = startAge;
     $("pc-p1End").textContent = early ? (r.spa - 1) : startAge;
-    $("pc-p1Amt").textContent = gbp(r.potWeekly, 2);
+    $("pc-p1Amt").textContent = gbp(r.potWeekly * 52);
     $("pc-b1Pot").style.width = (r.potWeekly / max * 100) + "%";
     $("pc-phase1").hidden = !early;
 
     $("pc-p2Age").textContent = Math.max(r.spa, startAge) + "+";
-    $("pc-p2Amt").textContent = gbp(r.total, 2);
+    $("pc-p2Amt").textContent = gbp(r.total * 52);
     $("pc-b2Pot").style.width = (r.potWeekly / max * 100) + "%";
     $("pc-b2Sp").style.width = (r.spWeekly / max * 100) + "%";
 
@@ -222,7 +222,7 @@
     $("pc-aAge").textContent = v.retireAge;
 
     $("pc-gapNote").textContent = early
-      ? "Between " + startAge + " and " + r.spa + " you\u2019d rely on your pots alone: " + gbp(r.potWeekly, 2) + " a week. Your State Pension starts at " + r.spa + "."
+      ? "Between " + startAge + " and " + r.spa + " you\u2019d rely on your pots alone: " + gbp(r.potWeekly * 52) + " a year. Your State Pension starts at " + r.spa + "."
       : "Your State Pension is already being paid from " + r.spa + ", so it adds to your pot income straight away.";
   }
 
@@ -237,10 +237,10 @@
   var home = calc && calc.parentNode, mq = window.matchMedia('(min-width: 1200px)');
   function fit() {
     var w = document.documentElement.clientWidth, root = document.documentElement.style;
-    // The widest content in the 2560 Figma design (the hero heading to the hero intro text) reaches 946px either side of the
-    // centre line, so the content needs 1892 design px. Below 2560 the design is scaled so all of it fits with a side margin
+    // The widest content in the 2560 Figma design (the hero heading to the hero intro text) reaches 978px either side of the
+    // centre line, so the content needs 1956 design px. Below 2560 the design is scaled so all of it fits with a side margin
     // (5% of the window, at least 60px); above 2560 the whole frame scales to the window edge to edge, like Figma.
-    var CONTENT = 1892, margin = Math.max(60, w * 0.05);
+    var CONTENT = 1956, margin = Math.max(60, w * 0.05);
     var s = w > 2560 ? w / 2560 : Math.min(1, (w - 2 * margin) / CONTENT);
     root.setProperty('--s', s);
     // extra width (in design pixels) on each side of the 2560 design once it is scaled into this window
@@ -313,6 +313,7 @@
   var cur = 0, ticking = false;
   function update() {
     ticking = false;
+    if (document.querySelector('.hstack.is-pinned')) return;   /* desktop: the pinned script below handles the image */
     var line = 200, idx = 0;
     cards.forEach(function (c, i) { if (c.getBoundingClientRect().top <= line) idx = i; });
     if (idx !== cur) { imgs[cur].classList.remove('is-on'); imgs[idx].classList.add('is-on'); cur = idx; }
@@ -368,3 +369,49 @@ document.querySelectorAll('[data-tt]').forEach((root) => {
   dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => { player.pause(); player.removeAttribute('src'); player.load(); });
 });
+
+/* ===== Home: "Where would you like to start?" pinned stacking (desktop) =====
+   The section is pinned while you scroll; each card slides up and lands a little lower than the one
+   before (so every tab stays visible). The image switches as each card lands. When the last card has
+   landed there is a short pause, then the section releases. Phones keep the simple stacked list. */
+(function () {
+  var sec = document.querySelector('.hstack'); if (!sec) return;
+  var inner = sec.querySelector('.hstack__in'), box = sec.querySelector('.hstack__cards');
+  var cards = [].slice.call(sec.querySelectorAll('.scard--q'));
+  var imgs = [].slice.call(sec.querySelectorAll('.hstack__media img'));
+  var nav = document.querySelector('header.nav');
+  var mq = window.matchMedia('(min-width: 1081px)');
+  var STAGGER = 22, GAP = 48, START = 40, DWELL = 220, flow = [], total = 0, cur = -1, on = false, ticking = false;
+  function zoom() { return parseFloat(getComputedStyle(sec).zoom) || 1; }
+  function layout() {
+    if (!mq.matches) {
+      if (on) { sec.classList.remove('is-pinned'); sec.style.height = ''; cards.forEach(function (c) { c.style.transform = ''; }); on = false; }
+      return;
+    }
+    sec.classList.add('is-pinned'); on = true;
+    var z = zoom(), hdr = nav ? nav.offsetHeight : 64;
+    var pinH = (window.innerHeight - hdr) / z;
+    sec.style.setProperty('--pin-top', (hdr / z) + 'px');
+    sec.style.setProperty('--pin-h', pinH + 'px');
+    var y = START; flow = cards.map(function (c) { var t = y; y += c.offsetHeight + GAP; return t; });
+    var last = cards.length - 1;
+    total = Math.max(0, flow[last] - last * STAGGER) + DWELL;     /* scroll distance (section px) until release */
+    sec.style.height = (pinH + total) + 'px';
+    update();
+  }
+  function update() {
+    ticking = false; if (!on) return;
+    var z = zoom(), d = Math.max(0, -sec.getBoundingClientRect().top / z);
+    var landed = 0;
+    cards.forEach(function (c, i) {
+      var slot = i * STAGGER, yy = Math.max(slot, flow[i] - d);
+      if (yy <= slot + 160) landed = i;   /* switch the image once a card is most of the way up */
+      c.style.transform = 'translate3d(0,' + yy.toFixed(1) + 'px,0)';
+    });
+    if (imgs.length === cards.length && landed !== cur) { imgs.forEach(function (im, i) { im.classList.toggle('is-on', i === landed); }); cur = landed; }
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', layout);
+  if (mq.addEventListener) mq.addEventListener('change', layout);
+  window.addEventListener('load', layout); layout();
+})();

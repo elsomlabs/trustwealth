@@ -4,10 +4,10 @@ H=json.load(open('data/p5-hero.json')); RR=json.load(open('data/p8-rest.json'));
 hero=H['hero']; svgs=dict(H['SVG']); svgs.update(json.load(open('data/p5-svg.json')))
 FR={f['id']:f for f in RR['frames']}; SHOW=FR['68:35']; PANELS=PP['panels']
 LINES={"30:18":["WHAT COULD YOUR PENSION PAY YOU EACH WEEK?"],"35:186":["FREE RETIREMENT & LIFESTYLE REPORT."],"58:566":["ONE-SIZE-FITS-ALL PRODUCTS FORCE YOU","TO IGNORE THE DETAILS, OR FILL THE GAPS","WITH GUESSWORK."]}
-IMG={'552dd76acd':'journey-4.webp','622426691f':'journey-5.webp','9bb522ed08':'journey-6.webp','14965ea4fb':'journey-3.webp','174b0bfd67':'journey-2.webp','2d0529b87f':'journey-1.webp','c0cf527a0d':'home-coast.webp','b752b6f76d':'app-house.webp','a7299da25c':'oak-tree.webp','2a08f3e9b0':'mark-navy.png','44c1816d32':'mark-white.png','02ef860066':'svc-pensions.webp','8e6306f4b8':'svc-investments.webp','4c68c02718':'svc-protection.webp','bcbde7a9de':'svc-business.webp','11395f21e2':'svc-equity.webp','b7ee7d399a':'about-room.webp','2899874841':'logo-navy.png','3c3e784828':'home-house.webp','7b823ff257':'planner-preview.webp'}
+IMG={'607f60397c':'card-1.webp','0fb2e4dd44':'card-2.webp','cb04585839':'card-3.webp','607d3ff242':'card-4.webp','4ccb222884':'card-5.webp','552dd76acd':'journey-4.webp','622426691f':'journey-5.webp','9bb522ed08':'journey-6.webp','14965ea4fb':'journey-3.webp','174b0bfd67':'journey-2.webp','2d0529b87f':'journey-1.webp','c0cf527a0d':'home-coast.webp','b752b6f76d':'app-house.webp','a7299da25c':'oak-tree.webp','2a08f3e9b0':'mark-navy.png','44c1816d32':'mark-white.png','02ef860066':'svc-pensions.webp','8e6306f4b8':'svc-investments.webp','4c68c02718':'svc-protection.webp','bcbde7a9de':'svc-business.webp','11395f21e2':'svc-equity.webp','b7ee7d399a':'about-room.webp','2899874841':'logo-navy.png','3c3e784828':'home-house.webp','7b823ff257':'planner-preview.webp'}
 WT={'Regular':400,'Medium':500,'SemiBold':600,'Semi Bold':600,'Bold':700,'ExtraBold':800,'Extra Bold':800}
 PLANNER='https://leestunell.retirementandlifestyleplanner.co.uk/'
-HREF={'Book A Call With Me':'./contact/index.html','Book a Call With Us':'./contact/index.html','About Me':'./about/index.html','Get Your Free Retirement Report':PLANNER}
+HREF={'Book A Call With Me':'./contact/index.html','Book a Call With Us':'./contact/index.html','About Me':'./about/index.html','Get Your Free Retirement Report':PLANNER,'Pensions':'./services/pensions/index.html','Investments':'./services/investments/index.html','Equity Release':'./services/equity-release/index.html','Protection Insurance':'./services/protection/index.html','Business Protection':'./services/business-protection/index.html'}
 TAG={'30:12':'h1','30:16':'h2','35:186':'h2','58:566':'h2'}
 px=lambda v: f"{round(v,2)}px"
 def rgba(p): return f"rgba({p['c'][0]},{p['c'][1]},{p['c'][2]},{p['a']})"
@@ -139,7 +139,7 @@ def node(n):
         moved=''.join(node(dict(k,x=k['x']+cyc)) for k in n['k'])
         return f'<div class="cv-el cv-marquee" style="{st}"><div class="cv-el cv-marquee__track" style="left:0;top:0;width:{px(cyc)};height:{px(n["h"])};--cyc:{px(cyc)};">{track}{moved}</div></div>'
     return f'<div class="{cls}" style="{st}"{extra}>{kids}</div>'
-BLEED={'24:2','24:3','68:35','68:27','105:2'}
+BLEED={'24:2','24:3','68:35','68:27','105:2','140:2'}
 TABS=['68:38','68:41','68:44','68:47','68:50']
 PANEL_IDS=['68:54','68:99','68:160','68:203','68:248']
 def find(n,i):
@@ -160,9 +160,10 @@ def mark(n):
             if k['t']=='TEX' and k['seg'][0]['font'].startswith('Big'): COUNT.add(k['id'])
     for k in n.get('k',[]): mark(k)
 mark(SHOW); [mark(p) for p in PANELS]
-HA=4113                                              # Figma y where the coded stack section (69:2) starts
+HA=6484                                              # Figma y where the coded stack section (69:2) starts
 order_home=[i for i in RR['homeOrder'] if i not in ('9:204','69:2','63:597')]   # nav is the site's own; stack is coded; coast follows the stack
-top=[hero if i=='24:2' else FR[i] for i in order_home]
+def at0(f): return dict(f,x=0,k=[dict(c,x=c['x']+f['x']) for c in f.get('k',[])])
+top=[hero if i=='24:2' else at0(FR[i]) for i in order_home]   # full-width sections: ignore the few px Figma offsets (they left a white sliver at the window edge)
 canvas=[c for c in RR['canvas'] if c['y']<HA]
 for c in canvas:
     if c['id']=='58:494': c['x']=1880          # mirrored in Figma: its x is the right edge, so place by its visual bounds
