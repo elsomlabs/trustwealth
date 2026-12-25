@@ -39,8 +39,8 @@ def deco(n):
 def box(n): return f"left:{px(n['x'])};top:{px(n['y'])};width:{px(n['w'])};height:{px(n['h'])};"
 def text(n):
     segs=n['seg']; g=segs[0]; fam,sty=g['font'].split('/')
-    ffam='var(--display)' if fam.startswith('Big') else ("'Bricolage Grotesque',var(--body)" if fam.startswith('Bricolage') else 'var(--body)')
-    st=box(n)+f"font-family:{ffam};font-weight:{WT[sty]};font-size:{px(g['fs'])};line-height:{px(g['lh']) if g['lh']!='auto' else 'normal'};letter-spacing:{px(g['ls'])};text-align:{ {'L':'left','C':'center','R':'right','J':'justify'}[n['al']]};color:{rgba(g['fill'][0])};"
+    ffam='var(--display)' if fam.startswith('Big') else ("'Newsreader',Georgia,serif" if fam.startswith('Newsreader') else ("'Bricolage Grotesque',var(--body)" if fam.startswith('Bricolage') else 'var(--body)'))
+    st=box(n)+f"font-family:{ffam};font-weight:{WT[sty.replace(' Italic','').replace('Italic','Regular')]};"+("font-style:italic;" if 'Italic' in sty else "")+f"font-size:{px(g['fs'])};line-height:{px(g['lh']) if g['lh']!='auto' else 'normal'};letter-spacing:{px(g['ls'])};text-align:{ {'L':'left','C':'center','R':'right','J':'justify'}[n['al']]};color:{rgba(g['fill'][0])};"
     if g['case']=='UPPER': st+="text-transform:uppercase;"
     c=n['c']
     def span(a,b):
@@ -50,7 +50,9 @@ def text(n):
                 css=''
                 if s['fill'] and s['fill'][0]!=g['fill'][0]: css+=f"color:{rgba(s['fill'][0])};"
                 if s['fs']!=g['fs']: css+=f"font-size:{px(s['fs'])};"
-                if s['font']!=g['font']: css+=f"font-weight:{WT[s['font'].split('/')[1]]};"
+                if s['font']!=g['font']:
+                    ss=s['font'].split('/')[1]; css+=f"font-weight:{WT[ss.replace(' Italic','').replace('Italic','Regular')]};"
+                    if 'Italic' in ss: css+="font-style:italic;"
                 return f'<span style="{css}">{sub}</span>' if css else sub
         return sub
     if n['id'] in LINES:
